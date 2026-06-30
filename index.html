@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCalc</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 42px;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-size: 34px;
+        font-weight: 700;
+        color: #222;
+      }
+
+      .subtitle {
+        margin-top: 5px;
+        margin-bottom: 30px;
+        color: #777;
+        font-size: 15px;
+      }
+
+      .calculator {
+        background: #fff;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        width: 340px;
+      }
+
+      .display {
+        width: 100%;
+        height: 75px;
+        border: none;
+        outline: none;
+        border-radius: 15px;
+        background: #f6f6f6;
+        padding: 15px;
+        font-size: 30px;
+        text-align: right;
+        margin-bottom: 20px;
+        color: #222;
+        font-weight: 600;
+        box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .btn {
+        height: 60px;
+        border: none;
+        border-radius: 15px;
+        font-size: 20px;
+        cursor: pointer;
+        background: #f2f2f2;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        background: #e6e6e6;
+      }
+
+      .btn:active {
+        transform: scale(0.95);
+      }
+
+      .operator {
+        background: #222;
+        color: white;
+      }
+
+      .operator:hover {
+        background: #000;
+      }
+
+      .equal {
+        background: #22c55e;
+        color: white;
+      }
+
+      .equal:hover {
+        background: #16a34a;
+      }
+
+      .clear {
+        background: #ef4444;
+        color: white;
+      }
+
+      .clear:hover {
+        background: #dc2626;
+      }
+
+      .footer {
+        margin-top: 25px;
+        font-size: 13px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="logo">🧮</div>
+
+      <h1>NovaCalc</h1>
+
+      <p class="subtitle">Fast • Clean • Simple</p>
+
+      <div class="calculator">
+        <input type="text" id="display" class="display" disabled />
+
+        <div class="buttons">
+          <button class="btn clear">C</button>
+
+          <button class="btn">7</button>
+          <button class="btn">8</button>
+          <button class="btn">9</button>
+
+          <button class="btn operator">/</button>
+
+          <button class="btn">4</button>
+          <button class="btn">5</button>
+          <button class="btn">6</button>
+
+          <button class="btn operator">*</button>
+
+          <button class="btn">1</button>
+          <button class="btn">2</button>
+          <button class="btn">3</button>
+
+          <button class="btn operator">-</button>
+
+          <button class="btn">0</button>
+          <button class="btn">.</button>
+          <button class="btn equal">=</button>
+
+          <button class="btn operator">+</button>
+        </div>
+      </div>
+
+      <div class="footer">Made with HTML • CSS • JavaScript</div>
+    </div>
+
+    <script>
+      const buttons = document.querySelectorAll(".btn");
+      const display = document.getElementById("display");
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.innerText;
+
+          if (value === "C") {
+            display.value = "";
+            return;
+          }
+
+          if (value === "=") {
+            try {
+              display.value = eval(display.value);
+            } catch {
+              display.value = "Error";
+            }
+
+            return;
+          }
+
+          display.value += value;
+        });
+      });
+    </script>
+  </body>
+</html>
